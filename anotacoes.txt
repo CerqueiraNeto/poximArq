@@ -1,0 +1,552 @@
+https://five-embeddev.com/riscv-user-isa-manual/Priv-v1.12/instr-table.html
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+rd: Em cada instrução que produz um resultado (por exemplo, soma, load, operações imediatas ou upper‑immediate), 
+o campo rd indica onde esse resultado deve ser escrito, apontando para um dos 32 registradores de propósito geral (GPR) ou de ponto‑flutuante (FPR).
+
+funct3, funct7 e opcode: definem exatamente qual instrucao sera executada
+
+imm: representa um valor constante codificado diretamente na instrução. Esses valores imediatos são utilizados em diversas instruções para fornecer 
+operandos constantes, eliminando a necessidade de acessos adicionais à memória ou registradores.
+
+R-Type: operações aritméticas e lógicas entre registradores (Registrador x Registrador)
+I-Type: operações com um registrador e um imediato, carregamento de dados na memória e instruções de salto
+S-Type: Armazenamento de dados da CPU na memória (Store)
+B-Type: Instruções de desvio condicional com base em comparações entre registradores. (Branch)
+U-Type: Carregamento de valores imediatos de 20 bits para os bits superiores de um registrador. (Upper Imediate)
+J-Type: Instruções de salto incondicional para um endereço calculado. (Jump)
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+	int i = 0;
+	char linha[48];
+	while (fgets(linha, sizeof(linha), input) != NULL) {
+    	sscanf(linha, "%x", &mem[i]);
+    	i++;
+  	}
+
+	https://fraserinnovations-com.translate.goog/risc-v/risc-v-instruction-set-explanation/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=tc
+
+	// Carregando cada linha do arquivo em uma posicao na memoria
+    char linha[12];
+    uint32_t i = 0;
+    while (fgets(linha, 12, input) !=  NULL)
+    {
+        uint32_t num = (uint32_t)strtoul(linha, NULL, 0);
+        mem[i] = num;
+        ++i;
+    }
+
+
+
+
+
+./josecerqueira_202200059849_poximv1.elf
+./nomesobrenome.elf
+
+printar o hex para ver se está igual
+
+./josecerqueira_202200059849_poximv1.elf emptyin.txt output.txt 
+gcc -Wall -O3 josecerqueira_202200059849_poximv1.c -o josecerqueira_202200059849_poximv1.elf
+
+
+31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+12 10  9  8  7  6  5                                          4 3 2 1 11    
+
+                                                            12 11 10 9 8 7 6 5 
+
+			// I Type (0000011)
+			case 0b0000011:
+				simm = (imm >> 11) ? (0xFFFFF000 | imm) : imm;
+
+			// lw (I-Type)
+				/*if (funct3 == 0b010){
+					
+					address = x[rs1] + simm;
+					uint32_t word = (mem[address]) | (mem[address + 1] << 8) | (mem[address + 2] << 16) | (mem[address + 3] << 24);;
+					data = word;
+					fprintf(output, "0x%08x:lw     %s,0x%03x(%s)\t  %s=mem[0x%08X]=0x%08X\n", pc, x_label[rd], imm, x_label[rs1], x_label[rd], address, data);
+					if (rd != 0) x[rd] = data;
+				}*/
+				break;
+
+printf("DEBUG: rs1=%s=0x%08x, simm=%d (0x%08x), address=0x%08x\n", 
+       x_label[rs1], x[rs1], simm, simm, address);
+
+
+load e store
+div e rem
+slt
+
+
+
+Dividendo x  Divisor 0
+Div-> -1 (0xFFFFFFFF?)
+Divu-> 2^l-1
+Rem-> x
+Remu-> x
+
+Dividendo -2^l-1  Divisor -1
+Div-> -2^l-1 (0x80000000?)
+Rem-> 0
+
+	if (input == NULL) {
+    perror("Erro ao abrir entrada");
+    return 1;
+	}
+	if (output == NULL) {
+		perror("Erro ao abrir saida");
+		return 1;
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Aritmética de ponto fixo: 
+
+s São utilizados componentes de aritmética inteira que
+permitem operações mais rápidas e simples
+s Maior precisão da parte fracionária com mesma
+quantidade de bits
+n Representatividade limitada
+n Problemas com arredondamento e overflow
+Aplicação principal: sistemas de baixo custo
+sem unidade de ponto flutuante (FPU)
+
+Aritmética de ponto flutuante:
+s Maior representatividade de valores
+s Mecanismos de arredondamento e de precisão
+n Hardware dedicado que aumenta o custo e o consumo
+de potência do sistema
+n As operações são mais complexas e demoradas
+Aplicação principal: redução do tempo de projeto
+em sistemas com unidade de ponto flutuante (FPU)
+
+O que é controle de fluxo?
+ Define qual sequência de instruções serão executadas pelo
+processador através da manipulação do PC
+
+Controle de fluxo no hardware (unidade de controle)
+I É feita a coordenação dos componentes do sistema,
+definindo a ordem e a temporização dos eventos, onde
+cada instrução é convertida em uma sequência de ações em
+uma máquina de estados finita (FSM)
+I Hardwired
+ Utiliza lógica booleana para gerar os sinais de controle
+ Tem alto desempenho, mas não permite atualizações
+I Micro-programada
+ Implementado por micro-instruções reprogramáveis
+ Flexibilidade na modificação do projeto de controle
+
+
+adição e subtração: pode gerar resultado com até n+1 bits 
+multiplicação: necessita de até 2n bits para armazenar resultado
+divisão: necessita de até n bits para armazenar resultado
+
+Charles Babbage: Máquina Diferencial -> funções polinomiais (intervenção humana) computador mecânico
+cartões perfurados: operações e dados
+Ada Lovelace: Primeira programadora
+Máquina analítica: nunca construida
+
+George Boole: bases matemáticas teóricas para projeto e construção de circuitos digitais
+
+válvulas eletrônicas: gás de alta e baixa pressão, eletromecânico
+
+primeiro computador de proposito geral: ENIAC, cartões perfurados, 5 dias sem falhas
+
+transistor: redução de área, custo e potencia, melhor desempenho e confiabilidade
+
+circuito integrado: integração de todos os componentes em pequeno semicondutor, redução de custos
+
+intel8080: Primeiro microprocessador comercial de propósito geral
+
+Um conjunto de instruções da arquitetura é o idioma que um computador é capaz de interpretar o comportamento
+As instruções são equivalentes às palavras de um texto e cada arquitetura possui pelo menos uma linguagem que o
+processador é capaz de entender: Instruction Set Architecture (ISA)
+
+O que é uma memória?
+* É um dispositivo semicondutor para armazenamento em
+estado sólido de informações
+* Permite o endereçamento de posições para realização de
+operações de escrita e de leitura
+* Todos os dados são codificados em formato binário
+Memória principal: DRAM (Volátil)
+SSD: FLASH (não volátil)
+32 bits: 4gb - 4.294.967.296 bytes
+
+Arquitetura Havard: 
+	Duas memorias fisicamente separadas para armazenar as instruções e os dados
+	A memória de programa só permite leitura, enquanto que a
+memória de dados permite escrita e leitura
+s Acesso paralelo das instruções e dos dados
+s Proteção contra modificação da aplicação
+n Componente adicional de memória
+n Pior aproveitamento da capacidade
+
+Arquitetura Von Neumann (Princeton):
+
+É utilizada somente uma memória compartilhada para
+armazenar as instruções e os dados
+Tanto o código de programa como os dados podem ser
+acessados para escrita e leitura
+s Capacidade de automodificação da aplicação
+s Uso eficiente da memória
+n Acesso sequencial de instruções e dados
+n Mais vulnerável a ataques e falhas
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+aula 7 Software Básico:
+Software de sistema
+tudo que instalo, que n é o fim, mas o meio: soft basico (preciso pra fazer algo)
+Ex: SO, VirtualBox, compilador
+Sem soft basico: sem abstração
+
+
+AULA 9 E/S:
+
+E/S Programada: o processador é responsável por executar as instruções de E/S, que consistem 
+em verificar o estado do dispositivo, enviar ou receber um dado e atualizar os registradores de controle.
+Vantagem: é fácil de implementar e não requer hardware adicional
+Desvantagem: Ela consome muito tempo do processador; Ela não é adequada para dispositivos de alta velocidade; 
+Ela não é escalável
+
+E/S por interrupção: o processador não fica esperando o dispositivo ficar pronto para a E/S, mas sim delega essa
+responsabilidade ao próprio dispositivo. O dispositivo, por sua vez, envia um sinal de interrupção ao 
+processador, quando ele está pronto para a E/S. O processador, então, interrompe a execução do programa atual, 
+salva o seu estado, atende à solicitação de E/S e, depois, restaura o estado do programa e continua a sua 
+execução.
+Vantagem: ela libera o processador para executar outras tarefas, enquanto o dispositivo realiza a E/S. 
+Além disso, ela é mais adequada para dispositivos de alta velocidade, pois o processador só é 
+acionado quando o dispositivo está pronto.
+Desvantagem: Ela requer hardware adicional; Ela pode causar sobrecarga no processador; Ela pode causar conflitos 
+entre as interrupções.
+
+E/S DMA Acesso direto a memória: o processador não é responsável por enviar ou receber os dados, mas sim por 
+iniciar e finalizar a operação de E/S. O envio e o recebimento dos dados são feitos por um dispositivo especial,
+chamado controlador de DMA, que tem acesso direto à memória principal.
+Vantagem: ela reduz a sobrecarga no processador, pois ele não precisa executar as instruções de E/S, nem atender
+às interrupções.
+Desvantagem: Ela requer hardware adicional; Ela pode causar conflitos entre o processador e o controlador de DMA, 
+se eles tentarem acessar a memória ao mesmo tempo, pois eles têm que compartilhar o barramento de dados;
+Ela pode causar inconsistências na memória, se o processador tentar acessar os dados que estão sendo transferidos
+pelo controlador de DMA, pois eles podem estar desatualizados.
+
+csr: tem que definir no sistema R/W e mode?
+
+
+
+
+				//csrrs
+				if(funct3 == 0b010){
+					data = c[csr];
+					c[csr] = data | x[rs1];
+					//fprintf(output,"0x%08x:csrrs    %s,%s,%s\t  %s=%s=0x%08x,%s=%s=0x%08x\n", pc, x_label[rd], csr_label[csr], x_label[rs1], x_label[rd], csr_label[csr],c[csr], csr_label, x_label[rs1], data);
+				}
+
+				//csrrc
+
+				if(funct3 == 0b011){
+					data = c[csr];
+					c[csr] = data & ~(x[rs1]);
+				}
+
+				//csrrwi
+				if(funct3 == 0b101){
+					data = c[csr];
+					c[csr] = (uint32_t)rs1;
+				}
+
+				//csrrsi
+				if(funct3 == 0b110){
+					data = c[csr];
+					c[csr] = c[csr] | (uint32_t)rs1;
+				}
+
+				//csrrci
+				if(funct3 == 0b111){
+					data = c[csr];
+					c[csr] = c[csr] | (uint32_t)rs1;
+				}
+
+
+senha dominio ufs: chadstudent1
+
+
+
+
+
+
+
+
+
+
+
+
+
+Cache: Substituição sob demanda
+
+
+Aula 12: Hierarquia de memória
+Latência é o tempo de espera entre o início de uma operação e o momento em que o resultado começa a ser obtido.
+É basicamente o atraso na resposta de um sistema.
+é o tempo gasto para realizar uma operação de E/S que é constante no acesso aleatório
+
+A execução do software é iterativa e sequencial
+
+Taxa de transferência: é a taxa com que os dados podem ser
+escritos ou lidos de um dispositivo, dependente da
+frequência de operação e da operação realizada
+
+Memória cache (SRAM): é embarcada dentro do
+processador e armazena os últimos valores acessados pela
+memória principal, para melhorar o desempenho
+
+Memória SRAM: transistor mesmo componente do processador
+Memória DRAM: Capacitor
+
+Memória: endereços
+Cache: Linha, identificador
+
+o dado requisitado pelo processador não esteja
+armazenado na cache = falta 
+
+Falta Compusória: É decorrente do processo de inicialização da cache,
+enquanto os dados estão sendo armazenados em posições
+ainda sem nenhum dado
+Falta por COnflito:ocorrem colisões de endereços já utilizados que causam
+substituição dos dados
+Falta Capacidade: correm pela necessidade de substituição
+por falta de espaço disponível dos dados armazenados que
+serão referenciados futuramente
+
+Mapeamento totalmente associativo: Todos os identificadores são comparados em paralelo
+ Somente as palavras do bloco são indexadas
+Não existe conflito de endereçamento, porque um
+bloco pode ser associado a qualquer linha da cache
+
+Mapeamento direto: Todos os blocos podem ser mapeados na mesma
+linha da cache (falta por conflito)
+Acesso sequencial e repetitivo da memória
+
+Mapeamento associativo por conjunto
+ Compromisso entre o mapeamento direto (simples) e o
+totalmente associativo (sem conflitos)
+
+Escrita atrasada (write back): Todos os dados são escritos somente na cache até que seja
+feita a substituição da linha
+Não pode ser utilizada em operações
+de E/S mapeada em memória!
+
+Quando uma página solicitada não está na memória
+principal, ocorre uma falta de página (page fault)
+
+Mapeamento associativo x direto: no associativo só as palavras são indexadas/ no direto toda a linha é indexada
+
+
+
+
+
+
+Aula 13: Memória Virtual:
+É uma organização lógica da memória para abstrair os
+endereços físicos da hierarquia de memória
+Proteção de dados e alívio de responsabilidade do programador em gerenciamento situações onde a
+aplicação não cabe na memória física
+
+A memória física é dividida em blocos chamados de
+páginas que são alocadas para diferentes processos
+
+MMU (Hardware): tradução dos endereços,
+controle da cache e proteção de memória
+Software: o sistema operacional mantém na memória uma
+tabela de páginas, com os endereços físicos de cada página
+que está armazenada na memória física
+
+Memória virtual: tecnica associativa; write back
+
+Segmentação: É um esquema de virtualização, que ao contrário das
+páginas que possuem tamanho fixo e sem
+configurabilidade, cria segmentos tamanho variável que
+podem ser definidos pelo compilador ou programador,
+com suas respectivas permissões de acesso
+
+Segmentação paginada: É feita a indexação do segmento para obter o endereço
+linear, que será usado para acessar as suas páginas
+Endereço linear:
+ Para realizar a tradução do endereço físico, é feita a
+indexação do diretório e da tabela de páginas
+
+
+
+
+
+
+Aula 14: Superescalar
+
+executar
+instruções concorrentemente e independentemente em
+diferentes unidades de processamento.
+execução das instruções em uma
+ordem diferente da sequência original do programa
+"Aumentar a escala das operações
+
+CPI: quantos ciclos de relógio são
+necessários para executar uma instrução
+ciclos/instruções
+-CPI +desempenho
+
+Pipeline: Não é concorrente, mas aumento de taxa de execução
+1 instrução por ns 1Ghz CPI = 1
+
+Superpipeline: estágios menores com o dobro da frequência
+2 instruções por ns 2Ghz CPI = 1
+
+Superescalar: Estágios do pipeline replicados + paralelo
+2 instruções por ns 1Ghz CPI = 0,5
+
+1Ghz = Frequência do processador: 1 Bilhão de ciclos de clock por segundo
+2Ghz, CPI = 1: dobrar a frequência dobrou a taxa de execução de instruções, já que o CPI se manteve igual.
+
+ILP: quantidade média de
+instruções que podem ser executadas em paralelo nas
+unidades de processamento (métrica CPI)
+Para maximizar o paralelismo são necessárias otimizações
+combinadas de hardware e de software
+Hardware: procura aproveitar todas as
+unidades de processamento disponíveis
+Software: organiza estaticamente uma sequência de
+instruções para execução paralela
+
+COnflitos e dependencias de dados:
+Duas ou mais instruções são paralelas quando a execução
+simultânea nos pipelines não gera atrasos
+
+Conflito ou dependência? Execução sequencial
+
+Hardware: Análise Dinâmica
+Software: Análise Estática
+
+Dependência de dado direta: a instrução i produz um resultado que será utilizado
+como operando pela instrução j
+
+Dependência de dado indireta: a instrução k depende do resultado gerado pela
+instrução j que também depende da instrução i
+Raw (Read after Write): Ocorre quando uma instrução precisa ler um valor que ainda não foi escrito por uma instrução anterior.
+	Manter a dependência e evitar o conflito de dados com adiantamento de dados no pipeline
+	Eliminar a dependência pela transformação do código por escalonamento dinâmico ou estático
+
+Dependências de nome: as instruções podem ser executadas em paralelo
+Tratamento: Pode haver mudança de ordem nas instruções desde que os registradores sejam renomeados
+Write after Read(anti-dependência): Ocorre quando uma instrução escreve em um registrador/memória que também é lido por uma instrução anterior.
+
+Write After Write (WAW) dependência de saída: duas instruções i e j escrevem no
+mesmo registrador ou endereço de memória. 
+
+ENTRADA = LER / SAÍDA = ESCREVER
+
+Dependência de controle: ocorre quando o fluxo de execução de instruções depende de uma instrução de desvio (branch) cujo resultado ainda não é conhecido.
+
+Emissão (issue): É o processo de busca e decodificação de instruções para
+serem executadas pelo processador
+Finalização (commit): Ocorre quando uma instrução gera um resultado,
+modificando os dados de registradores ou da memória
+Para maximizar o desempenho e tratar conflitos, os dado
+
+Emissão e finalização em ordem: 9 ciclos, sequencial
+Emissão em ordem com finalização fora de ordem: As instruções são executadas em ordem e o
+armazenamento dos resultados é feito fora de ordem; 8 ciclos
+Emissão e finalização fora de ordem: São utilizadas unidades de reserva para suportar a
+execução fora de ordem das instruções; 7 ciclos
+
+Desenrolamento de laço (loop unrolling): replica as
+operações de cada iteração, removendo as instruções de
+desvio, entretanto, a quantidade de iterações deve ser
+previamente conhecida
+
+Very Long Instruction Word (VLIW): escalona as instruções
+em um pacote de tamanho fixo, sem dependências entre as
+operações e que podem ser executadas paralelamente
+
+
+
+
+Aula 15 Multiprocessamento
+múltiplas unidades de
+processamento para a execução do software
+
+SISD: Uma única instrução é buscada da memória por vez e esta
+será executada no núcleo do processador
+Somente um dado da memória pode ser acessado para
+escrita ou leitura
+
+SIMD: A instrução em execução no processador é capaz
+manipular múltiplos dados
+execução sequencial da
+instrução com acesso e processamento paralelo dos dados
+
+MISD: Uma sequência de instruções são executadas por múltiplos
+processadores, executando operações redundantes sobre
+um mesmo conjunto de dados
+é utilizada apenas
+em sistemas especializados tolerantes a falhas
+
+MIMD: multiprocessamento de propósito geral
+
+Multiprocessamento simétrico (SMP)
+Memória compartilhada: cada processador acessa as
+instruções e os dados armazenados em uma mesma
+memória, com tempo de acesso uniforme (UMA), trocando
+informações por variáveis compartilhadas
+
+Existem pelo menos dois processadores com instruções
+compatíveis e com recursos de hardware similares
+
+processadores compartilham o mesmo espaço de
+endereçamento físico da memória principal e para os
+recursos de E/S, utilizando um barramento
+
+Todos os processadores possuem a mesma função ou papel
+
+hierarquia de cache
+com múltiplos níveis com escrita atrasada
+
+
+Multiprocessamento assimétrico (AMP)
+Memória distribuída: os processadores possuem seu
+próprio espaço de endereçamento para acesso não
+uniforme a memória (NUMA) e realizando a comunicação
+entre si de forma explícita através da troca de mensagens
+
+
+Simultaneous Multithreading (SMT)
+combina o
+paralelismo de thread com o paralelismo de instrução
+

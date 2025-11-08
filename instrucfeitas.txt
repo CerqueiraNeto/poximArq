@@ -1,0 +1,57 @@
+lb      ok  
+lh      ok 
+lw      ok
+lbu     ok 
+lhu     ok 
+sb      ok
+sh      ok
+sw      ok
+slli    ok       
+srli    ok     
+srai    ok 
+sll     ok    
+srl     ok
+sra     ok    
+slt     ok       
+sltu    ok  
+add     ok    
+sub     ok  
+and     ok   
+or      ok   
+xor     ok    
+mul     ok    
+mulh    ok        
+mulhsu  ok   
+mulhu   ok  
+div     ok
+divu    ok   
+rem     ok    
+remu    ok    
+auipc   ok
+lui     ok 
+addi    ok
+andi    ok 
+slti    ok 
+sltiu   ok 
+ori     ok 
+xori    ok 
+beq     ok 
+bne     ok 
+blt     ok
+bge     ok 
+bltu    ok
+bgeu    ok 
+jalr    ok
+jal     ok
+
+ecall
+mret                  
+csrrw  
+csrrs  
+csrrc  
+csrrwi 
+csrrsi 
+csrrci 
+
+>exception:e_event               
+>interrupt:i_event               
