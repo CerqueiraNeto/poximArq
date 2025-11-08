@@ -550,3 +550,81 @@ Simultaneous Multithreading (SMT)
 combina o
 paralelismo de thread com o paralelismo de instrução
 
+535  history
+  536  make run PROJECT=1_empty
+  537  cd Documentos
+  538  cd teste2
+  539  make
+  540  make download
+  541  cd Documentos
+  542  cd teste2
+  543  make
+  544  history
+  545  make -f Makefile.toolchain clear
+  546  make clear
+  547  make
+  548  make clean
+  549  make
+  550  make -f Makefile.toolchain build
+  551  cd Documentos
+  552  cd teste2
+  553  make
+  554  make -f Makefile.toolchain build
+  555  sudo apt install python3-venv
+  556  make clean
+  557  make -f Makefile.toolchain build
+  558  exit
+  559  cd Documentos
+  560  cd teste3
+  561  history
+  562  wget https://bruno.dcomp.ufs.br/aulas/arq/projeto/ && cat index.html | grep -oP '(?<=href=")[^"]*' | uniq | grep -v [?/] | sed 's|^|https://bruno.dcomp.ufs.br/aulas/arq/projeto/|' > file.txt && wget -i file.txt && rm file.txt index.html
+  563  make
+  564  make -f Makefile.toolchain build
+  565  sudo apt install python3-venv
+  566  make -f Makefile.toolchain build
+  567  sudo apt update
+  568  sudo apt upgrade
+  569  sudo apt update && sudo aot upgrade
+  570  apt list --upgrabadle
+  571  apt list upgradable
+  572  apt list --upgradable
+  573  sudo apt install --only-upgrade apt-utils
+  574  sudo apt update && sudo apt upgrade
+  575  apt list --upgradable
+  576  sudo apt install --only-upgrade libinput-bin
+  577  apt list --upgradable
+  578  sudo apt install --only-upgrade ubuntu-drivers-common
+  579  sudo apt update && sudo apt upgrade
+  580  make
+  581  make build
+  582  make -f Makefile.toolchain build
+  583  cd Documentos
+  584  cd teste3
+  585  make
+  586  make -f Makefile.toolchain build
+  587  sudo apt install python3-setuptools
+  588  sudo apt install python3-tomli
+  589  sudo apt update && sudo apt upgrade
+  590  make
+  591  make -f Makefile.toolchain build
+  592  sudo apt install rpm
+  593  make
+  594  make -f Makefile.toolchain build
+  595  sudo apt install redline-devel
+  596  sudo apt install readline-devel
+  597  cd Documentos
+  598  cd teste4
+  599  make
+  600  make -f Makefile.toolchain build
+  601  sudo du -h --max-depth=1 / | sort -hr
+  602  cd Documentos
+  603  sudo apt clean
+  604  sudo apt autoremove
+  605  exit
+  606  cd "/home/cerqueira/Documentos/poxim/output"
+  607  ./"josecerqueira_202200059849_poximv1"
+  608  sudo apt autoremove
+  609  cd Documentos
+  610  cd teste5
+  611  history
+  612  wget https://bruno.dcomp.ufs.br/aulas/arq/projeto/ && cat index.html | grep -oP '(?<=href=")[^"]*' | uniq | grep -v [?/] | sed 's|^|https://bruno.dcomp.ufs.br/aulas/arq/projeto/|' > file.txt && wget -i file.txt && rm file.txt index.html
